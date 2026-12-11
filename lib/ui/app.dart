@@ -18,12 +18,13 @@ class _Tab {
   final WidgetBuilder builder;
 }
 
-const List<_Tab> _tabs = [
-  _Tab('Главная', Icons.home_outlined, HomeScreen.new),
-  _Tab('Двигатели', Icons.settings_outlined, EngineSelectScreen.new),
-  _Tab('Ассистент', Icons.mic_none, AssistantScreen.new),
-  _Tab('Заметки', Icons.sticky_note_2_outlined, NotesScreen.new),
-  _Tab('Диагностика', Icons.account_tree_outlined, DiagnosticsScreen.new),
+// ИСПРАВЛЕНИЕ: Заменяем const на final, так как лямбда-функции внутри списка не могут быть константными.
+final List<_Tab> _tabs = [
+  _Tab('Главная', Icons.home_outlined, (context) => const HomeScreen()),
+  _Tab('Двигатели', Icons.settings_outlined, (context) => const EngineSelectScreen()),
+  _Tab('Ассистент', Icons.mic_none, (context) => const AssistantScreen()),
+  _Tab('Заметки', Icons.sticky_note_2_outlined, (context) => const NotesScreen()),
+  _Tab('Диагностика', Icons.account_tree_outlined, (context) => const DiagnosticsScreen()),
 ];
 
 /// Scaffold с NavigationBar — каркас навигации.
