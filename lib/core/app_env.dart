@@ -12,6 +12,11 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 /// Имя подкаталога с моделями рядом с exe / во внешнем каталоге приложения.
 const String kModelsSubdir = 'models';
 
+// ИСПРАВЛЕНИЕ: Объявляем константы, которых не хватало
+const String kChatModelFileName = 'qwen2.5-1.5b-instruct-q4_k_m.gguf';
+const String kChatModelFallbackFileName = 'tinyllama-1.1b-chat-v1.0-q4_k_m.gguf';
+const String kWhisperModelDirName = 'whisper';
+
 /// Помощник по платформенному окружению.
 abstract final class AppEnv {
   /// Признак десктоп-платформы (Windows/Linux), где нужен FFI-драйвер SQLite.
