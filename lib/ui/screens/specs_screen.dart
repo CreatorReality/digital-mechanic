@@ -121,9 +121,10 @@ class _CategoryCard extends StatelessWidget {
                             ],
                           ),
                         ),
+                        // ИСПРАВЛЕНИЕ: Заменили vertical: 6 на top: 6, bottom: 6
                         Padding(
                           padding:
-                              const EdgeInsets.only(left: 24, vertical: 6),
+                              const EdgeInsets.only(left: 24, top: 6, bottom: 6),
                           child: Text(
                             s.valueWithUnit,
                             style: const TextStyle(
