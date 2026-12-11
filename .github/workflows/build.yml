@@ -13,12 +13,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # ИСПРАВЛЕНИЕ: Устанавливаем unzip и принудительно обновляем PATH с помощью refreshenv
+      # ИСПРАВЛЕНИЕ: Устанавливаем unzip и добавляем путь к нему в GITHUB_PATH для следующих шагов
       - name: Install unzip (Windows)
-        shell: powershell
+        shell: pwsh
         run: |
           choco install unzip -y
-          refreshenv
+          echo "C:\ProgramData\chocolatey\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
 
       - uses: dtolnay/rust-toolchain@stable
 
