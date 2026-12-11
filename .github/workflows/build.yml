@@ -8,15 +8,17 @@ on:
 jobs:
   build-windows:
     name: Windows (.exe)
-    # ИСПРАВЛЕНИЕ: Откат на стабильную версию Windows 2022
     runs-on: windows-2022
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
-      # ИСПРАВЛЕНИЕ: Устанавливаем unzip для Windows, иначе flutter-action падает с ошибкой 127
+      # ИСПРАВЛЕНИЕ: Устанавливаем unzip и принудительно обновляем PATH с помощью refreshenv
       - name: Install unzip (Windows)
-        run: choco install unzip -y
+        shell: powershell
+        run: |
+          choco install unzip -y
+          refreshenv
 
       - uses: dtolnay/rust-toolchain@stable
 
@@ -61,13 +63,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # ИСПРАВЛЕНИЕ: Обновляем setup-java до v5
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
 
-      # ИСПРАВЛЕНИЕ: Обновляем setup-android до v4.0.4, где нет ошибки с пакетом 'tools'
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4.0.4
 
