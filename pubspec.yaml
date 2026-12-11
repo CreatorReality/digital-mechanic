@@ -1,0 +1,85 @@
+name: digital_mechanic
+description: >-
+  «Цифровой Механик» — полностью офлайн-приложение по двигателям Honda GX
+  и их китайским клонам (Lifan 168F/170F/190F, Loncin G200/G390, Zongshen).
+  Локальная LLM (GGUF), локальный RAG по PDF/DOCX, голосовое управление.
+  Без облачных API — всё работает на устройстве.
+publish_to: 'none'
+version: 0.2.0+2
+
+environment:
+  # mobile_rag_engine 0.24.0 требует Flutter >= 3.35.3 (Dart >= 3.9.2)
+  sdk: ^3.9.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # ==========================================================================
+  # ЛОКАЛЬНАЯ LLM + STT — NobodyWho (GGUF через llama.cpp, Vulkan/Metal)
+  #   * чат: nobodywho.NobodyWho.init() + Chat.fromPath(modelPath:, systemPrompt:)
+  #   * STT: SpeechToText.load(source: папка с ONNX whisper, language: 'ru')
+  #   * нативные библиотеки только arm64-v8a и x86_64
+  # ==========================================================================
+  nobodywho: ^6.0.0
+
+  # ==========================================================================
+  # ЛОКАЛЬНЫЙ RAG — mobile_rag_engine (chunking + HNSW+BM25 на устройстве)
+  #   * addDocumentFromFile — PDF/DOCX/MD/TXT парсит сам
+  #   * эмбеддинг model-pack (assets/mobile_rag/) ставится командой:
+  #     dart run mobile_rag_engine:setup --preset <presets>
+  # ==========================================================================
+  mobile_rag_engine: ^0.24.0
+
+  # ==========================================================================
+  # ГОЛОС
+  #   flutter_tts — офлайн-синтез речи (Android/Windows)
+  #   record     — запись WAV с микрофона для подачи в whisper-STT
+  # ==========================================================================
+  flutter_tts: ^4.2.5
+  record: ^7.2.0
+
+  # ==========================================================================
+  # БАЗА ДАННЫХ SQLite
+  #   sqflite            — Android
+  #   sqflite_common_ffi — Windows/десктоп (SQLite бандлится build hooks)
+  # ==========================================================================
+  sqflite: ^2.4.6
+  sqflite_common_ffi: ^2.4.7
+
+  # ==========================================================================
+  # СОСТОЯНИЕ — Riverpod 2.6.1 (стабильная ветка API: StateProvider,
+  # StateNotifierProvider гарантированы; Riverpod 3.x увёл их в legacy —
+  # для гарантированной компиляции без локального SDK берём 2.6.1)
+  # ==========================================================================
+  flutter_riverpod: ^2.6.1
+
+  # ==========================================================================
+  # ФАЙЛОВАЯ СИСТЕМА И НАСТРОЙКИ
+  # ==========================================================================
+  path_provider: ^2.1.6
+  shared_preferences: ^2.5.6
+
+  # ==========================================================================
+  # ОТОБРАЖЕНИЕ ОТВЕТОВ АССИСТЕНТА (Markdown)
+  # ==========================================================================
+  flutter_markdown_plus: ^1.0.12
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  # ВАЖНО: .gguf-модели НЕ бандлим в assets (модель ~1 ГБ раздует APK/EXE).
+  # Куда класть модели — см. assets/models/README.md и lib/core/constants.dart.
+  assets:
+    # Встроенная база знаний для RAG (текстовый справочник)
+    - assets/knowledge/
+    # Сид-данные сервисных таблиц: зазоры, моменты, свечи, диагностика
+    - assets/db/
+    # Model-pack эмбеддера для RAG (ставится через mobile_rag_engine:setup;
+    # если файлов нет — приложение работает без RAG-слоя, всё остальное живо)
+    - assets/mobile_rag/

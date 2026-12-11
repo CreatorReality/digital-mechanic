@@ -1,0 +1,246 @@
+{
+  "version": 1,
+  "meta": {
+    "description": "Сервисные таблицы двигателей Honda GX и китайских клонов. Каждая строка несёт источник; строки с verified=false — аналог по классу, требуют сверки с паспортом конкретного двигателя.",
+    "sources": {
+      "honda_small": "Honda GX120/GX160/GX200 Engine Adjustment Information (официальный PDF Honda, cf.hondappsv.com) + Owner's Manual 37Z4F605 + спецификация GX160 T1 (everestpartssupplies.com)",
+      "honda_big": "Honda GX240/GX270/GX340/GX390 Owner's Manual (honda-engines-eu.com) + спецификация GX390K1 (everestpartssupplies.com)",
+      "lifan": "Паспорт/руководство Lifan 168F-2 (kultivator.by/upload/iblock/209/manual-Lifan-168F-2.pdf)",
+      "clone_class": "Аналогия по классу-прототипу Honda; проверять по паспорту конкретного двигателя"
+    }
+  },
+  "engines": [
+    {
+      "brand": "Honda",
+      "model": "GX160",
+      "class_ref": "GX120/160/200 (T1/UT2)",
+      "displacement_cc": 163,
+      "bore_stroke_mm": "68 x 45",
+      "power": "5.5 л.с. (4.4 кВт) при 4000 об/мин",
+      "specs": [
+        {"category": "valve", "parameter": "Зазор впускного клапана (холодный двигатель)", "value": "0.15 ± 0.02", "unit": "мм", "source": "honda_small", "verified": true},
+        {"category": "valve", "parameter": "Зазор выпускного клапана (холодный двигатель)", "value": "0.20 ± 0.02", "unit": "мм", "source": "honda_small", "verified": true},
+        {"category": "plug", "parameter": "Свеча зажигания NGK", "value": "BP6ES / BPR6ES", "source": "honda_small", "verified": true},
+        {"category": "plug", "parameter": "Свеча зажигания DENSO", "value": "W20EP-U / W20EPR-U", "source": "honda_small", "verified": true},
+        {"category": "plug", "parameter": "Зазор между электродами свечи", "value": "0.7 - 0.8", "unit": "мм", "source": "honda_small", "verified": true},
+        {"category": "plug", "parameter": "Момент затяжки свечи", "value": "18", "unit": "Н·м", "source": "honda_small", "verified": true},
+        {"category": "oil", "parameter": "Масло (тип/вязкость)", "value": "4-тактное, SAE 10W-30, API SE/SF или выше", "source": "honda_small", "verified": true},
+        {"category": "oil", "parameter": "Объём масла", "value": "0.6", "unit": "л", "source": "honda_small", "verified": true},
+        {"category": "oil", "parameter": "Объём топливного бака", "value": "3.6", "unit": "л", "source": "honda_small", "verified": true},
+        {"category": "torque", "parameter": "Болты головки цилиндра", "value": "24", "unit": "Н·м", "source": "honda_small", "verified": true},
+        {"category": "torque", "parameter": "Болт шатуна", "value": "12", "unit": "Н·м", "source": "honda_small", "verified": true},
+        {"category": "torque", "parameter": "Гайка маховика", "value": "75", "unit": "Н·м", "source": "honda_small", "verified": true},
+        {"category": "torque", "parameter": "Контргайка коромысла", "value": "10", "unit": "Н·м", "source": "honda_small", "verified": true},
+        {"category": "torque", "parameter": "Болт оси коромысла", "value": "24", "unit": "Н·м", "source": "honda_small", "verified": true},
+        {"category": "torque", "parameter": "Болты крышки картера (ГРМ)", "value": "12", "unit": "Н·м", "source": "honda_small", "verified": true},
+        {"category": "torque", "parameter": "Гайка датчика/щупа уровня масла", "value": "10", "unit": "Н·м", "source": "honda_small", "verified": true},
+        {"category": "torque", "parameter": "Сливная пробка масла", "value": "18", "unit": "Н·м", "source": "honda_small", "verified": true},
+        {"category": "misc", "parameter": "Холостой ход", "value": "1400 ± 150", "unit": "об/мин", "source": "honda_small", "verified": true},
+        {"category": "misc", "parameter": "Максимальные обороты", "value": "3900 ± 100", "unit": "об/мин", "source": "honda_small", "verified": true},
+        {"category": "misc", "parameter": "Компрессия", "value": "6.0 - 8.5", "unit": "кг/см² при 600 об/мин", "source": "honda_small", "verified": true},
+        {"category": "misc", "parameter": "Зазор катушки зажигания (до магнита)", "value": "0.4 ± 0.2", "unit": "мм", "source": "honda_small", "verified": true}
+      ]
+    },
+    {
+      "brand": "Honda",
+      "model": "GX200",
+      "class_ref": "GX120/160/200 (UT2)",
+      "displacement_cc": 196,
+      "bore_stroke_mm": "68 x 54",
+      "power": "5.5 л.с. (4.8 кВт) при 3600 об/мин",
+      "specs": [
+        {"category": "valve", "parameter": "Зазор впускного клапана (холодный двигатель)", "value": "0.15 ± 0.02", "unit": "мм", "source": "honda_small", "verified": true},
+        {"category": "valve", "parameter": "Зазор выпускного клапана (холодный двигатель)", "value": "0.20 ± 0.02", "unit": "мм", "source": "honda_small", "verified": true},
+        {"category": "plug", "parameter": "Свеча зажигания NGK", "value": "BP6ES / BPR6ES", "source": "honda_small", "verified": true},
+        {"category": "plug", "parameter": "Свеча зажигания DENSO", "value": "W20EP-U / W20EPR-U", "source": "honda_small", "verified": true},
+        {"category": "plug", "parameter": "Зазор между электродами свечи", "value": "0.7 - 0.8", "unit": "мм", "source": "honda_small", "verified": true},
+        {"category": "plug", "parameter": "Момент затяжки свечи", "value": "18", "unit": "Н·м", "source": "honda_small", "verified": true},
+        {"category": "oil", "parameter": "Масло (тип/вязкость)", "value": "4-тактное, SAE 10W-30, API SE/SF или выше", "source": "honda_small", "verified": true},
+        {"category": "oil", "parameter": "Объём масла", "value": "0.6", "unit": "л", "source": "honda_small", "verified": true},
+        {"category": "oil", "parameter": "Объём топливного бака", "value": "3.1 (поколение UT2; у ранних T1 до 3.6)", "unit": "л", "source": "honda_small", "verified": true},
+        {"category": "torque", "parameter": "Болты головки цилиндра", "value": "24", "unit": "Н·м", "source": "honda_small", "verified": true},
+        {"category": "torque", "parameter": "Болт шатуна", "value": "12", "unit": "Н·м", "source": "honda_small", "verified": true},
+        {"category": "torque", "parameter": "Гайка маховика", "value": "75", "unit": "Н·м", "source": "honda_small", "verified": true},
+        {"category": "torque", "parameter": "Контргайка коромысла", "value": "10", "unit": "Н·м", "source": "honda_small", "verified": true},
+        {"category": "torque", "parameter": "Болт оси коромысла", "value": "24", "unit": "Н·м", "source": "honda_small", "verified": true},
+        {"category": "torque", "parameter": "Болты крышки картера (ГРМ)", "value": "12", "unit": "Н·м", "source": "honda_small", "verified": true},
+        {"category": "torque", "parameter": "Гайка датчика/щупа уровня масла", "value": "10", "unit": "Н·м", "source": "honda_small", "verified": true},
+        {"category": "torque", "parameter": "Сливная пробка масла", "value": "18", "unit": "Н·м", "source": "honda_small", "verified": true},
+        {"category": "misc", "parameter": "Холостой ход", "value": "1400 ± 150", "unit": "об/мин", "source": "honda_small", "verified": true},
+        {"category": "misc", "parameter": "Компрессия", "value": "6.0 - 8.5", "unit": "кг/см² при 600 об/мин", "source": "honda_small", "verified": true},
+        {"category": "misc", "parameter": "Зазор катушки зажигания (до магнита)", "value": "0.4 ± 0.2", "unit": "мм", "source": "honda_small", "verified": true}
+      ]
+    },
+    {
+      "brand": "Honda",
+      "model": "GX390",
+      "class_ref": "GX240/270/340/390",
+      "displacement_cc": 389,
+      "bore_stroke_mm": "88 x 64",
+      "power": "13.0 л.с. (10.0 кВт) при 3600 об/мин",
+      "specs": [
+        {"category": "valve", "parameter": "Зазор впускного клапана (холодный двигатель)", "value": "0.15 ± 0.02", "unit": "мм", "source": "honda_big", "verified": true},
+        {"category": "valve", "parameter": "Зазор выпускного клапана (холодный двигатель)", "value": "0.20 ± 0.02", "unit": "мм", "source": "honda_big", "verified": true},
+        {"category": "plug", "parameter": "Свеча зажигания NGK", "value": "BP6ES / BPR6ES", "source": "honda_big", "verified": true},
+        {"category": "plug", "parameter": "Свеча зажигания DENSO", "value": "W20EP-U / W20EPR-U", "source": "honda_big", "verified": true},
+        {"category": "plug", "parameter": "Зазор между электродами свечи", "value": "0.7 - 0.8", "unit": "мм", "source": "honda_big", "verified": true},
+        {"category": "oil", "parameter": "Масло (тип/вязкость)", "value": "4-тактное, SAE 10W-30, API SE или выше", "source": "honda_big", "verified": true},
+        {"category": "oil", "parameter": "Объём масла", "value": "1.1", "unit": "л", "source": "honda_big", "verified": true},
+        {"category": "oil", "parameter": "Объём топливного бака", "value": "6.1", "unit": "л", "source": "honda_big", "verified": true},
+        {"category": "torque", "parameter": "Болты ГБЦ (M10x1.25)", "value": "35", "unit": "Н·м", "source": "honda_big", "verified": true},
+        {"category": "torque", "parameter": "Болт шатуна (M8x1.25 спец.)", "value": "14", "unit": "Н·м", "source": "honda_big", "verified": true},
+        {"category": "torque", "parameter": "Гайка маховика (M16x1.5 спец.)", "value": "115", "unit": "Н·м", "source": "honda_big", "verified": true},
+        {"category": "torque", "parameter": "Контргайка коромысла (M6x0.5)", "value": "10", "unit": "Н·м", "source": "honda_big", "verified": true},
+        {"category": "torque", "parameter": "Болт оси коромысла (M8x1.25 спец.)", "value": "24", "unit": "Н·м", "source": "honda_big", "verified": true},
+        {"category": "torque", "parameter": "Болты крышки картера (M8x1.25)", "value": "24", "unit": "Н·м", "source": "honda_big", "verified": true},
+        {"category": "torque", "parameter": "Гайка датчика уровня масла (M10x1.25)", "value": "10", "unit": "Н·м", "source": "honda_big", "verified": true},
+        {"category": "torque", "parameter": "Сливная пробка масла (M12x1.5)", "value": "23", "unit": "Н·м", "source": "honda_big", "verified": true},
+        {"category": "torque", "parameter": "Гайка крепления глушителя (M8x1.25)", "value": "24", "unit": "Н·м", "source": "honda_big", "verified": true},
+        {"category": "misc", "parameter": "Холостой ход", "value": "1400 ± 150", "unit": "об/мин", "source": "honda_big", "verified": true},
+        {"category": "misc", "parameter": "Максимальные обороты", "value": "3850 ± 150", "unit": "об/мин", "source": "honda_big", "verified": true},
+        {"category": "misc", "parameter": "Компрессия", "value": "6.0 - 8.5", "unit": "кг/см² при 600 об/мин", "source": "honda_big", "verified": true},
+        {"category": "misc", "parameter": "Зазор катушки зажигания (до магнита)", "value": "0.2 - 0.6", "unit": "мм", "source": "honda_big", "verified": true}
+      ]
+    },
+    {
+      "brand": "Lifan",
+      "model": "168F-1",
+      "class_ref": "клон Honda GX160/GX200",
+      "displacement_cc": 163,
+      "specs": [
+        {"category": "valve", "parameter": "Зазор впускного клапана (холодный двигатель)", "value": "0.15 ± 0.02", "unit": "мм", "source": "lifan", "verified": true, "note": "Часть старых мануалов клонов даёт 0.10-0.15; ориентироваться на 0.15"},
+        {"category": "valve", "parameter": "Зазор выпускного клапана (холодный двигатель)", "value": "0.20 ± 0.02", "unit": "мм", "source": "lifan", "verified": true, "note": "Часть старых мануалов клонов даёт 0.15-0.20"},
+        {"category": "plug", "parameter": "Свеча зажигания", "value": "F7RTC (Torch), аналог NGK BPR6ES", "source": "clone_class", "verified": false},
+        {"category": "plug", "parameter": "Зазор между электродами свечи", "value": "0.7 - 0.8", "unit": "мм", "source": "lifan", "verified": true},
+        {"category": "oil", "parameter": "Масло (тип/вязкость)", "value": "SAE 10W-30 (SJ/SL)", "source": "clone_class", "verified": false},
+        {"category": "oil", "parameter": "Объём масла", "value": "0.6", "unit": "л", "source": "lifan", "verified": true},
+        {"category": "torque", "parameter": "Болты головки цилиндра", "value": "24", "unit": "Н·м", "source": "clone_class", "verified": false, "note": "Аналогия с Honda GX160 — сверить с паспортом"},
+        {"category": "torque", "parameter": "Гайка маховика", "value": "75", "unit": "Н·м", "source": "clone_class", "verified": false, "note": "Аналогия с Honda GX160 — сверить с паспортом"},
+        {"category": "torque", "parameter": "Болт шатуна", "value": "12", "unit": "Н·м", "source": "clone_class", "verified": false, "note": "Аналогия с Honda GX160 — сверить с паспортом"},
+        {"category": "misc", "parameter": "Холостой ход", "value": "1700 ± 150", "unit": "об/мин", "source": "lifan", "verified": true}
+      ]
+    },
+    {
+      "brand": "Lifan",
+      "model": "170F",
+      "class_ref": "клон Honda GX200",
+      "displacement_cc": 196,
+      "specs": [
+        {"category": "valve", "parameter": "Зазор впускного клапана (холодный двигатель)", "value": "0.15 ± 0.02", "unit": "мм", "source": "lifan", "verified": true},
+        {"category": "valve", "parameter": "Зазор выпускного клапана (холодный двигатель)", "value": "0.20 ± 0.02", "unit": "мм", "source": "lifan", "verified": true},
+        {"category": "plug", "parameter": "Свеча зажигания", "value": "F7RTC (Torch), аналог NGK BPR6ES", "source": "clone_class", "verified": false},
+        {"category": "plug", "parameter": "Зазор между электродами свечи", "value": "0.7 - 0.8", "unit": "мм", "source": "lifan", "verified": true},
+        {"category": "oil", "parameter": "Масло (тип/вязкость)", "value": "SAE 10W-30 (SJ/SL)", "source": "clone_class", "verified": false},
+        {"category": "oil", "parameter": "Объём масла", "value": "0.6", "unit": "л", "source": "clone_class", "verified": false, "note": "Как у класса GX200 — сверить с паспортом"},
+        {"category": "torque", "parameter": "Болты головки цилиндра", "value": "24", "unit": "Н·м", "source": "clone_class", "verified": false},
+        {"category": "torque", "parameter": "Гайка маховика", "value": "75", "unit": "Н·м", "source": "clone_class", "verified": false},
+        {"category": "torque", "parameter": "Болт шатуна", "value": "12", "unit": "Н·м", "source": "clone_class", "verified": false},
+        {"category": "misc", "parameter": "Холостой ход", "value": "1700 ± 150", "unit": "об/мин", "source": "lifan", "verified": true}
+      ]
+    },
+    {
+      "brand": "Lifan",
+      "model": "190F",
+      "class_ref": "между GX200 и GX240 (~208 см³)",
+      "displacement_cc": 208,
+      "specs": [
+        {"category": "valve", "parameter": "Зазор впускного клапана (холодный двигатель)", "value": "0.15 ± 0.02", "unit": "мм", "source": "clone_class", "verified": false, "note": "Класс 188F/190F регулируется как Honda-класс: 0.15/0.20"},
+        {"category": "valve", "parameter": "Зазор выпускного клапана (холодный двигатель)", "value": "0.20 ± 0.02", "unit": "мм", "source": "clone_class", "verified": false},
+        {"category": "plug", "parameter": "Свеча зажигания", "value": "F7RTC (Torch), аналог NGK BPR6ES", "source": "clone_class", "verified": false},
+        {"category": "plug", "parameter": "Зазор между электродами свечи", "value": "0.7 - 0.8", "unit": "мм", "source": "clone_class", "verified": false},
+        {"category": "oil", "parameter": "Масло (тип/вязкость)", "value": "SAE 10W-30 (SJ/SL)", "source": "clone_class", "verified": false},
+        {"category": "oil", "parameter": "Объём масла", "value": "1.0", "unit": "л", "source": "clone_class", "verified": false, "note": "Оценка по классу — сверить с паспортом"},
+        {"category": "torque", "parameter": "Болты головки цилиндра", "value": "24", "unit": "Н·м", "source": "clone_class", "verified": false},
+        {"category": "torque", "parameter": "Гайка маховика", "value": "75", "unit": "Н·м", "source": "clone_class", "verified": false},
+        {"category": "misc", "parameter": "Особенность модели", "value": "По опыту пользователей: проверять затяжку маховика после первых моточасов", "source": "clone_class", "verified": false, "note": "Требует подтверждения на практике"}
+      ]
+    },
+    {
+      "brand": "Loncin",
+      "model": "G200F",
+      "class_ref": "клон Honda GX200",
+      "displacement_cc": 196,
+      "specs": [
+        {"category": "valve", "parameter": "Зазор впускного клапана (холодный двигатель)", "value": "0.15 ± 0.02", "unit": "мм", "source": "clone_class", "verified": false},
+        {"category": "valve", "parameter": "Зазор выпускного клапана (холодный двигатель)", "value": "0.20 ± 0.02", "unit": "мм", "source": "clone_class", "verified": false},
+        {"category": "plug", "parameter": "Свеча зажигания", "value": "F7RTC (Torch), аналог NGK BPR6ES", "source": "clone_class", "verified": false},
+        {"category": "plug", "parameter": "Зазор между электродами свечи", "value": "0.7 - 0.8", "unit": "мм", "source": "clone_class", "verified": false},
+        {"category": "oil", "parameter": "Масло (тип/вязкость)", "value": "SAE 10W-30 (SJ/SL)", "source": "clone_class", "verified": false},
+        {"category": "oil", "parameter": "Объём масла", "value": "0.6", "unit": "л", "source": "clone_class", "verified": false},
+        {"category": "torque", "parameter": "Болты головки цилиндра", "value": "24", "unit": "Н·м", "source": "clone_class", "verified": false},
+        {"category": "torque", "parameter": "Гайка маховика", "value": "75", "unit": "Н·м", "source": "clone_class", "verified": false}
+      ]
+    },
+    {
+      "brand": "Loncin",
+      "model": "G390F",
+      "class_ref": "клон Honda GX390",
+      "displacement_cc": 389,
+      "specs": [
+        {"category": "valve", "parameter": "Зазор впускного клапана (холодный двигатель)", "value": "0.15 ± 0.02", "unit": "мм", "source": "clone_class", "verified": false},
+        {"category": "valve", "parameter": "Зазор выпускного клапана (холодный двигатель)", "value": "0.20 ± 0.02", "unit": "мм", "source": "clone_class", "verified": false},
+        {"category": "plug", "parameter": "Свеча зажигания", "value": "F7RTC (Torch), аналог NGK BPR6ES", "source": "clone_class", "verified": false},
+        {"category": "plug", "parameter": "Зазор между электродами свечи", "value": "0.7 - 0.8", "unit": "мм", "source": "clone_class", "verified": false},
+        {"category": "oil", "parameter": "Масло (тип/вязкость)", "value": "SAE 10W-30 (SJ/SL)", "source": "clone_class", "verified": false},
+        {"category": "oil", "parameter": "Объём масла", "value": "1.1", "unit": "л", "source": "clone_class", "verified": false, "note": "Как у класса GX390 — сверить с паспортом"},
+        {"category": "torque", "parameter": "Болты ГБЦ", "value": "35", "unit": "Н·м", "source": "clone_class", "verified": false, "note": "Аналогия с Honda GX390"},
+        {"category": "torque", "parameter": "Гайка маховика", "value": "115", "unit": "Н·м", "source": "clone_class", "verified": false, "note": "Аналогия с Honda GX390"}
+      ]
+    },
+    {
+      "brand": "Zongshen",
+      "model": "XP168F",
+      "class_ref": "клон Honda GX160",
+      "displacement_cc": 163,
+      "specs": [
+        {"category": "valve", "parameter": "Зазор впускного клапана (холодный двигатель)", "value": "0.15 ± 0.02", "unit": "мм", "source": "clone_class", "verified": false},
+        {"category": "valve", "parameter": "Зазор выпускного клапана (холодный двигатель)", "value": "0.20 ± 0.02", "unit": "мм", "source": "clone_class", "verified": false},
+        {"category": "plug", "parameter": "Свеча зажигания", "value": "F7RTC (Torch), аналог NGK BPR6ES", "source": "clone_class", "verified": false},
+        {"category": "plug", "parameter": "Зазор между электродами свечи", "value": "0.7 - 0.8", "unit": "мм", "source": "clone_class", "verified": false},
+        {"category": "oil", "parameter": "Масло (тип/вязкость)", "value": "SAE 10W-30 (SJ/SL)", "source": "clone_class", "verified": false},
+        {"category": "oil", "parameter": "Объём масла", "value": "0.6", "unit": "л", "source": "clone_class", "verified": false},
+        {"category": "torque", "parameter": "Болты головки цилиндра", "value": "24", "unit": "Н·м", "source": "clone_class", "verified": false},
+        {"category": "torque", "parameter": "Гайка маховика", "value": "75", "unit": "Н·м", "source": "clone_class", "verified": false}
+      ]
+    },
+    {
+      "brand": "Zongshen",
+      "model": "ZS177F",
+      "class_ref": "клон Honda GX240 (~242 см³)",
+      "displacement_cc": 242,
+      "specs": [
+        {"category": "valve", "parameter": "Зазор впускного клапана (холодный двигатель)", "value": "0.15 ± 0.02", "unit": "мм", "source": "clone_class", "verified": false},
+        {"category": "valve", "parameter": "Зазор выпускного клапана (холодный двигатель)", "value": "0.20 ± 0.02", "unit": "мм", "source": "clone_class", "verified": false},
+        {"category": "plug", "parameter": "Свеча зажигания", "value": "F7RTC (Torch), аналог NGK BPR6ES", "source": "clone_class", "verified": false},
+        {"category": "plug", "parameter": "Зазор между электродами свечи", "value": "0.7 - 0.8", "unit": "мм", "source": "clone_class", "verified": false},
+        {"category": "oil", "parameter": "Масло (тип/вязкость)", "value": "SAE 10W-30 (SJ/SL)", "source": "clone_class", "verified": false},
+        {"category": "oil", "parameter": "Объём масла", "value": "1.1", "unit": "л", "source": "clone_class", "verified": false, "note": "Оценка по классу GX240 — сверить с паспортом"},
+        {"category": "torque", "parameter": "Болты головки цилиндра", "value": "24", "unit": "Н·м", "source": "clone_class", "verified": false}
+      ]
+    }
+  ],
+  "checklists": [
+    {"id": 1, "parent_id": null, "order": 1, "title": "Двигатель не заводится", "detail": "Идите по веткам по порядку: искра → топливо → компрессия. Отмечайте пройденные шаги."},
+    {"id": 2, "parent_id": 1, "order": 1, "title": "Проверь искру", "detail": "Выкрутите свечу, вставьте её в колпак, коснитесь резьбой металла двигателя и прокрутите стартером. Искра должна быть стабильной, синей."},
+    {"id": 3, "parent_id": 2, "order": 1, "title": "Искры нет — проверь свечу", "detail": "Замена на заведомо исправную свечу. Чёрный нагар — богатая смесь; мокрая — заливает топливом; трещины изолятора — замена. Зазор 0.7-0.8 мм."},
+    {"id": 4, "parent_id": 2, "order": 2, "title": "Искры нет с новой свечой — проверь катушку и стоп-кнопку", "detail": "Отсоедините провод стоп-кнопки от катушки и повторите: появилась искра — виновата кнопка/проводка. Проверьте зазор между катушкой и магнитом маховика (0.2-0.6 мм по мануалу класса)."},
+    {"id": 5, "parent_id": 1, "order": 2, "title": "Проверь подачу топлива", "detail": "Свежий бензин (не старше месяца), краник открыт, шланги не пережаты. Снимите шланг с карбюратора — топливо должно идти свободно."},
+    {"id": 6, "parent_id": 5, "order": 1, "title": "Топливо не доходит до карбюратора", "detail": "Забит топливный краник/фильтр отстойника — прочистить. Проверьте отверстие в крышке бака (сапун) — вакуум не даёт топливу идти."},
+    {"id": 7, "parent_id": 5, "order": 2, "title": "Топливо есть, но не вспыхивает", "detail": "Залита свеча (мокрая) — просушить цилиндр: выкрутить свечу, прокрутить стартером 5-10 секунд, залить немного масла в цилиндр при долгом простое. Заведите с закрытой заслонкой, затем откройте."},
+    {"id": 8, "parent_id": 1, "order": 3, "title": "Проверь компрессию", "detail": "Плотно перекройте пальцем свечное отверстие и прокрутите стартером: палец должно выбивать давлением. Слабо — износ колец/клапанов, замятие клапана, ослаб декомпрессор."},
+    {"id": 9, "parent_id": 1, "order": 4, "title": "Проверь воздушную заслонку и фильтр", "detail": "На холодную заводите с прикрытой заслонкой. Забитый воздушный фильтр (пена/бумага) обедняет запуск — промыть/заменить."},
+    {"id": 10, "parent_id": null, "order": 2, "title": "Заводится и глохнет через несколько секунд", "detail": "Классика: топливо не успевает пополняться в поплавковой камере."},
+    {"id": 11, "parent_id": 10, "order": 1, "title": "Проверь подачу в поплавковую камеру", "detail": "Забит жиклёр или игла поплавка — снять поплавковую камеру, промыть жиклёры (не растягивать отверстия!), продуть каналы. Проверить прокладку камеры."},
+    {"id": 12, "parent_id": 10, "order": 2, "title": "Проверь сапун бака и вентиляцию картера", "detail": "Открытая крышка бака — если перестало глохнуть, чистите сапун. Также проверьте вентиляцию картера (сапун двигателя) на крышке ГРМ."},
+    {"id": 13, "parent_id": null, "order": 3, "title": "Двигатель дымит", "detail": "Определите цвет дыма — он указывает на причину."},
+    {"id": 14, "parent_id": 13, "order": 1, "title": "Белый/сизый дым — гонит масло", "detail": "Перелив масла (проверьте уровень на ровной площадке, щуп не вкручен при замере), износ колец/колпачков, забит воздушный фильтр с маслом. Наклон двигателя при работе тоже даёт дым."},
+    {"id": 15, "parent_id": 13, "order": 2, "title": "Чёрный дым — богатая смесь", "detail": "Прикрытая воздушная заслонка, забитый воздушный фильтр, перелив поплавка (игла не запирает). Прочистить/продувать жиклёр."},
+    {"id": 16, "parent_id": null, "order": 4, "title": "Не развивает мощность, чихает под нагрузкой", "detail": "Проверьте по порядку: фильтр → топливо → зажигание → клапаны."},
+    {"id": 17, "parent_id": 16, "order": 1, "title": "Фильтр и топливо", "detail": "Чистый фильтр, свежий бензин, чистый отстойник. Вода в бензине — слить отстой."},
+    {"id": 18, "parent_id": 16, "order": 2, "title": "Клапаны и зажигание", "detail": "Проверьте зазоры клапанов по таблице характеристик (обычно 0.15/0.20 на холодную). Осмотрите магнит и катушку. Нагар на свече — подберите режим."},
+    {"id": 19, "parent_id": null, "order": 5, "title": "Стук, шум, вибрация", "detail": "Звук подскажет источник. Не запускайте двигатель со стуком — дороже ремонт."},
+    {"id": 20, "parent_id": 19, "order": 1, "title": "Металлический стук в клапанах", "detail": "Увеличенные зазоры клапанов — регулировка по таблице характеристик. Стук сверху, цокющий."},
+    {"id": 21, "parent_id": 19, "order": 2, "title": "Глухой стук снизу", "detail": "Шатунный подшипник или ослабший маховик (частая болезнь клонов: проверить момент затяжки гайки маховика по таблице). Остановка обязательна."},
+    {"id": 22, "parent_id": 19, "order": 3, "title": "Вибрация", "detail": "Ослабшие болты крепления (двигатель к раме, глушитель, кожух), погнутый вал/крыльчатка. Протянуть крепёж с моментами из таблицы."}
+  ]
+}
