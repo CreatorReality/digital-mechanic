@@ -13,7 +13,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # ИСПРАВЛЕНИЕ: Устанавливаем unzip и добавляем путь к нему в GITHUB_PATH для следующих шагов
       - name: Install unzip (Windows)
         shell: pwsh
         run: |
@@ -86,6 +85,10 @@ jobs:
 
       - name: Сгенерировать платформенную папку android/
         run: flutter create . --platforms=android --project-name digital_mechanic
+
+      # ИСПРАВЛЕНИЕ: Совместимость nobodywho с AGP 9+
+      - name: Allow Provider in SourceSet
+        run: echo "android.sourceset.disallowProvider=false" >> android/gradle.properties
 
       - name: Настроить Android (minSdk, RECORD_AUDIO)
         run: python3 scripts/ci_prepare_android.py
