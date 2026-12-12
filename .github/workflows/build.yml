@@ -86,12 +86,25 @@ jobs:
       - name: Сгенерировать платформенную папку android/
         run: flutter create . --platforms=android --project-name digital_mechanic
 
-      # ИСПРАВЛЕНИЕ: Совместимость nobodywho с AGP 9+
+      # ИСПРАВЛЕНИЕ: Разрешаем использование Provider в SourceSet (совместимость nobodywho с AGP 9+)
       - name: Allow Provider in SourceSet
         run: echo "android.sourceset.disallowProvider=false" >> android/gradle.properties
 
-      - name: Настроить Android (minSdk, RECORD_AUDIO)
-        run: python3 scripts/ci_prepare_android.py
+      # ИСПРАВЛЕНИЕ: Принудительно меняем версии SDK и добавляем микрофон с помощью sed
+      - name: Настроить Android (compileSdk 36, minSdk 24, RECORD_AUDIO)
+        run: |
+          # Обновляем compileSdk и targetSdk до 36
+          sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 36/' android/app/build.gradle.kts || true
+          sed -i 's/compileSdkVersion flutter.compileSdkVersion/compileSdkVersion 36/' android/app/build.gradle || true
+          sed -i 's/compileSdk = 35/compileSdk = 36/' android/app/build.gradle.kts || true
+          sed -i 's/targetSdk = flutter.targetSdkVersion/targetSdk = 36/' android/app/build.gradle.kts || true
+          
+          # Обновляем minSdk до 24
+          sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 24/' android/app/build.gradle.kts || true
+          sed -i 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 24/' android/app/build.gradle || true
+          
+          # Добавляем разрешение RECORD_AUDIO
+          sed -i 's/<application/<uses-permission android:name="android.permission.RECORD_AUDIO" \/>\n    <application/' android/app/src/main/AndroidManifest.xml || true
 
       - run: flutter pub get
 
