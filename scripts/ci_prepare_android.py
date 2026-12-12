@@ -4,7 +4,7 @@
 Что делает:
  1. `flutter pub get` — заполняет кэш пакетов pub.dev (нужен для шага 2;
     повторный вызов в workflow мгновенно проходит по кэшу).
- 2. Поднимает compileSdk до 35 во ВСЕХ пакетах из pub-кэша, где он ниже:
+ 2. Поднимает compileSdk до 36 во ВСЕХ пакетах из pub-кэша, где он ниже:
     часть пакетов (например rag_engine_flutter из mobile_rag_engine) собрана
     под android-33, а их androidx-зависимости (fragment 1.7.1, activity 1.8.1,
     lifecycle 2.7.0, core-ktx 1.13.1 и др.) требуют компиляции с API 34+ —
@@ -24,7 +24,7 @@ import shutil
 import subprocess
 import sys
 
-TARGET_COMPILE_SDK = 35
+TARGET_COMPILE_SDK = 36
 
 
 def run_pub_get(project_dir: pathlib.Path) -> None:
@@ -82,15 +82,12 @@ def patch_pub_cache(target: int = TARGET_COMPILE_SDK) -> None:
     root = os.environ.get('PUB_CACHE')
     cache = (pathlib.Path(root).expanduser() if root
              else pathlib.Path.home() / '.pub-cache')
-    hosted = cache / 'hosted'
-    if not hosted.is_dir():
-        print('WARN: pub-кэш не найден (%s) — compileSdk пакетов не проверен'
-              % hosted)
-        return
-    gradle_files = sorted(
-        set(hosted.glob('*/*/android/build.gradle'))
-        | set(hosted.glob('*/*/android/build.gradle.kts'))
-    )
+    roots = [cache / 'hosted', cache / 'git']
+    gradle_files = set()
+    for package_root in roots:
+        if package_root.is_dir():
+            gradle_files.update(package_root.rglob('android/build.gradle'))
+            gradle_files.update(package_root.rglob('android/build.gradle.kts'))
     if not gradle_files:
         print('WARN: в pub-кэше нет android/build.gradle — нечего править')
         return
@@ -113,7 +110,7 @@ def patch_pub_cache(target: int = TARGET_COMPILE_SDK) -> None:
 
 
 def patch_gradle(app_dir: pathlib.Path) -> None:
-    """minSdk = 24 и compileSdk >= 35 в android/app/build.gradle(.kts)."""
+    """minSdk = 24 и compileSdk >= 36 в android/app/build.gradle(.kts)."""
     gradle = None
     for name in ('build.gradle.kts', 'build.gradle'):
         candidate = app_dir / name
@@ -146,9 +143,19 @@ def patch_gradle(app_dir: pathlib.Path) -> None:
     else:
         print('WARN: строка minSdk не найдена — проверьте вручную')
 
-    # На всякий случай: если в шаблоне приложения compileSdk задан числом
-    # ниже 35 (символьное flutter.compileSdkVersion у современных версий
-    # Flutter и так >= 35) — поднимаем тем же правилом, что и пакеты.
+    # Явно фиксируем числа для приложений с числовым compileSdk/targetSdk.
+    text = re.sub(
+        r'compileSdk\s*=\s*[^\n]+',
+        'compileSdk = %d' % TARGET_COMPILE_SDK,
+        text,
+    )
+    text = re.sub(
+        r'targetSdk\s*=\s*[^\n]+',
+        'targetSdk = %d' % TARGET_COMPILE_SDK,
+        text,
+    )
+
+    # Поддерживаем также числовые значения Gradle Groovy.
     text, count = bump_compile_sdk(text)
     if count:
         changed = True
