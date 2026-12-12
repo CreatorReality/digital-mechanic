@@ -70,6 +70,10 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4.0.4
 
+      # ИСПРАВЛЕНИЕ: Заранее скачиваем Android SDK 36
+      - name: Install Android SDK 36
+        run: sdkmanager "platforms;android-36"
+
       - uses: dtolnay/rust-toolchain@stable
       - name: Rust-таргет для Android
         run: rustup target add aarch64-linux-android
@@ -86,24 +90,27 @@ jobs:
       - name: Сгенерировать платформенную папку android/
         run: flutter create . --platforms=android --project-name digital_mechanic
 
-      # ИСПРАВЛЕНИЕ: Разрешаем использование Provider в SourceSet (совместимость nobodywho с AGP 9+)
+      # ИСПРАВЛЕНИЕ: Разрешаем использование Provider в SourceSet
       - name: Allow Provider in SourceSet
         run: echo "android.sourceset.disallowProvider=false" >> android/gradle.properties
 
-      # ИСПРАВЛЕНИЕ: Принудительно меняем версии SDK и добавляем микрофон с помощью sed
+      # ИСПРАВЛЕНИЕ: Принудительно меняем версии SDK на 36 с помощью Python
       - name: Настроить Android (compileSdk 36, minSdk 24, RECORD_AUDIO)
         run: |
-          # Обновляем compileSdk и targetSdk до 36
-          sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 36/' android/app/build.gradle.kts || true
-          sed -i 's/compileSdkVersion flutter.compileSdkVersion/compileSdkVersion 36/' android/app/build.gradle || true
-          sed -i 's/compileSdk = 35/compileSdk = 36/' android/app/build.gradle.kts || true
-          sed -i 's/targetSdk = flutter.targetSdkVersion/targetSdk = 36/' android/app/build.gradle.kts || true
-          
-          # Обновляем minSdk до 24
-          sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 24/' android/app/build.gradle.kts || true
-          sed -i 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 24/' android/app/build.gradle || true
-          
-          # Добавляем разрешение RECORD_AUDIO
+          python3 -c "
+          import re, os
+          for path in ['android/app/build.gradle.kts', 'android/app/build.gradle']:
+              if os.path.exists(path):
+                  with open(path, 'r') as f: content = f.read()
+                  content = re.sub(r'compileSdk\s*=\s*[^\n]+', 'compileSdk = 36', content)
+                  content = re.sub(r'compileSdkVersion\s+[^\n]+', 'compileSdkVersion 36', content)
+                  content = re.sub(r'targetSdk\s*=\s*[^\n]+', 'targetSdk = 36', content)
+                  content = re.sub(r'targetSdkVersion\s+[^\n]+', 'targetSdkVersion 36', content)
+                  content = re.sub(r'minSdk\s*=\s*[^\n]+', 'minSdk = 24', content)
+                  content = re.sub(r'minSdkVersion\s+[^\n]+', 'minSdkVersion 24', content)
+                  with open(path, 'w') as f: f.write(content)
+                  print(f'Fixed {path}')
+          "
           sed -i 's/<application/<uses-permission android:name="android.permission.RECORD_AUDIO" \/>\n    <application/' android/app/src/main/AndroidManifest.xml || true
 
       - run: flutter pub get
