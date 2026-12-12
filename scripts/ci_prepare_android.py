@@ -16,21 +16,21 @@ def main():
     with open(gradle_path, "r") as f:
         content = f.read()
 
-    # 2. Обновляем версии SDK (compileSdk, targetSdk, minSdk)
+    # 2. Обновляем версии SDK (compileSdk и targetSdk до 36, minSdk до 24)
     if gradle_path.endswith(".kts"):
         # Для Kotlin DSL (.kts)
-        content = re.sub(r'compileSdk\s*=\s*(?:\d+|flutter\.compileSdkVersion)', 'compileSdk = 35', content)
-        content = re.sub(r'targetSdk\s*=\s*(?:\d+|flutter\.targetSdkVersion)', 'targetSdk = 35', content)
+        content = re.sub(r'compileSdk\s*=\s*(?:\d+|flutter\.compileSdkVersion)', 'compileSdk = 36', content)
+        content = re.sub(r'targetSdk\s*=\s*(?:\d+|flutter\.targetSdkVersion)', 'targetSdk = 36', content)
         content = re.sub(r'minSdk\s*=\s*(?:\d+|flutter\.minSdkVersion)', 'minSdk = 24', content)
     else:
         # Для Groovy (.gradle)
-        content = re.sub(r'compileSdkVersion\s+(?:\d+|flutter\.compileSdkVersion)', 'compileSdkVersion 35', content)
-        content = re.sub(r'targetSdkVersion\s+(?:\d+|flutter\.targetSdkVersion)', 'targetSdkVersion 35', content)
+        content = re.sub(r'compileSdkVersion\s+(?:\d+|flutter\.compileSdkVersion)', 'compileSdkVersion 36', content)
+        content = re.sub(r'targetSdkVersion\s+(?:\d+|flutter\.targetSdkVersion)', 'targetSdkVersion 36', content)
         content = re.sub(r'minSdkVersion\s+(?:\d+|flutter\.minSdkVersion)', 'minSdkVersion 24', content)
 
     with open(gradle_path, "w") as f:
         f.write(content)
-    print("Версии SDK в Gradle обновлены (compileSdk=35, targetSdk=35, minSdk=24).")
+    print("Версии SDK в Gradle обновлены (compileSdk=36, targetSdk=36, minSdk=24).")
 
     # 3. Добавляем разрешение на микрофон в AndroidManifest.xml
     manifest_path = "android/app/src/main/AndroidManifest.xml"
@@ -43,7 +43,6 @@ def main():
 
     if "android.permission.RECORD_AUDIO" not in manifest_content:
         print("Добавляем разрешение RECORD_AUDIO в AndroidManifest.xml")
-        # Вставляем перед тегом <application>
         manifest_content = manifest_content.replace(
             '<application',
             '<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <application',
