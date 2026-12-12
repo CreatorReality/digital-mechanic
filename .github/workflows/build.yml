@@ -94,7 +94,11 @@ jobs:
       - name: Allow Provider in SourceSet
         run: echo "android.sourceset.disallowProvider=false" >> android/gradle.properties
 
-      # ИСПРАВЛЕНИЕ: Принудительно задаем compileSdk 36 и minSdk 24 для основного приложения
+      # 1. Сначала скачиваем зависимости, чтобы плагины появились в pub-cache
+      - name: Flutter pub get
+        run: flutter pub get
+
+      # 2. Настраиваем основное приложение
       - name: Настроить Android (compileSdk 36, minSdk 24, RECORD_AUDIO)
         run: |
           python3 -c "
@@ -108,28 +112,24 @@ jobs:
           "
           sed -i 's/<application/<uses-permission android:name="android.permission.RECORD_AUDIO" \/>\n    <application/' android/app/src/main/AndroidManifest.xml
 
-      # ИСПРАВЛЕНИЕ: Глобально переопределяем compileSdk для ВСЕХ плагинов (включая mobile_rag_engine)
-      - name: Force compileSdk 36 for all plugins
+      # 3. Патчим настройки ВСЕХ скачанных плагинов в pub-cache
+      - name: Patch plugins compileSdk to 36
         run: |
-          mkdir -p ~/.gradle
-          cat > ~/.gradle/init.gradle <<EOF
-          allprojects {
-              afterEvaluate { project ->
-                  if (project.hasProperty('android')) {
-                      project.android {
-                          if (project.android.hasProperty('compileSdkVersion')) {
-                              compileSdkVersion 36
-                          }
-                          if (project.android.hasProperty('compileSdk')) {
-                              compileSdk 36
-                          }
-                      }
-                  }
-              }
-          }
-          EOF
-
-      - run: flutter pub get
+          python3 -c "
+          import os, re
+          pub_cache = os.path.expanduser('~/.pub-cache/hosted/pub.dev')
+          for root, dirs, files in os.walk(pub_cache):
+              if 'android' in root:
+                  for file in files:
+                      if file in ('build.gradle', 'build.gradle.kts'):
+                          path = os.path.join(root, file)
+                          with open(path, 'r') as f: content = f.read()
+                          new_content = re.sub(r'compileSdk\s*=\s*[^\n]+', 'compileSdk = 36', content)
+                          new_content = re.sub(r'compileSdkVersion\s+[^\n]+', 'compileSdkVersion 36', new_content)
+                          if content != new_content:
+                              with open(path, 'w') as f: f.write(new_content)
+                              print(f'Patched {path}')
+          "
 
       - name: Model-pack для RAG (необязательно)
         continue-on-error: true
