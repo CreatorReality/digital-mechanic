@@ -1,90 +1,58 @@
-"""CI-подготовка Android-платформенной папки (запускается в GitHub Actions
-после `flutter create . --platforms=android`).
-
-Делает две вещи:
- 1. Ставит minSdk = 24 в android/app/build.gradle(.kts) — нативные библиотеки
-    nobodywho и ONNX Runtime не работают ниже API 24.
- 2. Добавляет разрешение RECORD_AUDIO в AndroidManifest.xml — нужно пакету
-    record для записи голоса с микрофона.
-
-Скрипт идемпотентен: повторный запуск ничего не ломает.
-"""
-
-import pathlib
+import os
 import re
 import sys
 
+def main():
+    # 1. Ищем файл Gradle (Groovy или Kotlin DSL)
+    gradle_path = "android/app/build.gradle"
+    if not os.path.exists(gradle_path):
+        gradle_path = "android/app/build.gradle.kts"
+        
+    if not os.path.exists(gradle_path):
+        print(f"Ошибка: Не найден build.gradle или build.gradle.kts в android/app/")
+        sys.exit(1)
+        
+    print(f"Найден файл конфигурации Gradle: {gradle_path}")
+    with open(gradle_path, "r") as f:
+        content = f.read()
 
-def patch_gradle(app_dir: pathlib.Path) -> bool:
-    gradle = None
-    for name in ('build.gradle.kts', 'build.gradle'):
-        candidate = app_dir / name
-        if candidate.exists():
-            gradle = candidate
-            break
-    if gradle is None:
-        print('WARN: android/app/build.gradle(.kts) не найден')
-        return False
-
-    text = gradle.read_text(encoding='utf-8')
-    changed = False
-
-    # Kotlin DSL: minSdk = flutter.minSdkVersion
-    if 'minSdk = flutter.minSdkVersion' in text:
-        text = text.replace('minSdk = flutter.minSdkVersion', 'minSdk = 24')
-        changed = True
-    # Groovy DSL: minSdkVersion flutter.minSdkVersion
-    elif re.search(r'minSdkVersion\s+flutter\.minSdkVersion', text):
-        text = re.sub(
-            r'minSdkVersion\s+flutter\.minSdkVersion',
-            'minSdkVersion 24',
-            text,
-        )
-        changed = True
-    elif re.search(r'minSdk\s*=?\s*24|minSdkVersion\s+24', text):
-        print('minSdk уже 24')
+    # 2. Обновляем версии SDK (compileSdk, targetSdk, minSdk)
+    if gradle_path.endswith(".kts"):
+        # Для Kotlin DSL (.kts)
+        content = re.sub(r'compileSdk\s*=\s*(?:\d+|flutter\.compileSdkVersion)', 'compileSdk = 35', content)
+        content = re.sub(r'targetSdk\s*=\s*(?:\d+|flutter\.targetSdkVersion)', 'targetSdk = 35', content)
+        content = re.sub(r'minSdk\s*=\s*(?:\d+|flutter\.minSdkVersion)', 'minSdk = 24', content)
     else:
-        print('WARN: строка minSdk не найдена — проверьте вручную')
+        # Для Groovy (.gradle)
+        content = re.sub(r'compileSdkVersion\s+(?:\d+|flutter\.compileSdkVersion)', 'compileSdkVersion 35', content)
+        content = re.sub(r'targetSdkVersion\s+(?:\d+|flutter\.targetSdkVersion)', 'targetSdkVersion 35', content)
+        content = re.sub(r'minSdkVersion\s+(?:\d+|flutter\.minSdkVersion)', 'minSdkVersion 24', content)
 
-    if changed:
-        gradle.write_text(text, encoding='utf-8')
-        print(f'OK: minSdk = 24 записан в {gradle}')
-    return True
+    with open(gradle_path, "w") as f:
+        f.write(content)
+    print("Версии SDK в Gradle обновлены (compileSdk=35, targetSdk=35, minSdk=24).")
 
+    # 3. Добавляем разрешение на микрофон в AndroidManifest.xml
+    manifest_path = "android/app/src/main/AndroidManifest.xml"
+    if not os.path.exists(manifest_path):
+        print(f"Ошибка: {manifest_path} не найден.")
+        sys.exit(1)
 
-def patch_manifest(app_dir: pathlib.Path) -> None:
-    manifest = app_dir / 'src' / 'main' / 'AndroidManifest.xml'
-    if not manifest.exists():
-        print('WARN: AndroidManifest.xml не найден')
-        return
-    text = manifest.read_text(encoding='utf-8')
-    if 'RECORD_AUDIO' in text:
-        print('Разрешение RECORD_AUDIO уже есть')
-        return
-    if '<application' in text:
-        text = text.replace(
+    with open(manifest_path, "r") as f:
+        manifest_content = f.read()
+
+    if "android.permission.RECORD_AUDIO" not in manifest_content:
+        print("Добавляем разрешение RECORD_AUDIO в AndroidManifest.xml")
+        # Вставляем перед тегом <application>
+        manifest_content = manifest_content.replace(
             '<application',
-            '    <uses-permission android:name="android.permission.RECORD_AUDIO"/>\n'
-            '    <application',
-            1,
+            '<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <application',
+            1
         )
-        manifest.write_text(text, encoding='utf-8')
-        print('OK: RECORD_AUDIO добавлен в AndroidManifest.xml')
+        with open(manifest_path, "w") as f:
+            f.write(manifest_content)
     else:
-        print('WARN: тег <application> не найден в манифесте')
+        print("Разрешение RECORD_AUDIO уже присутствует.")
 
-
-def main() -> int:
-    app_dir = pathlib.Path('android') / 'app'
-    if not app_dir.exists():
-        print('ERROR: каталог android/app не найден — сначала выполните '
-              'flutter create . --platforms=android')
-        return 1
-    patch_gradle(app_dir)
-    patch_manifest(app_dir)
-    print('Android-подготовка завершена')
-    return 0
-
-
-if __name__ == '__main__':
-    sys.exit(main())
+if __name__ == "__main__":
+    main()
