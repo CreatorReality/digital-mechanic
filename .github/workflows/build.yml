@@ -70,9 +70,10 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4.0.4
 
-      # ИСПРАВЛЕНИЕ: Заранее скачиваем Android SDK 36
       - name: Install Android SDK 36
-        run: sdkmanager "platforms;android-36"
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platforms;android-36"
 
       - uses: dtolnay/rust-toolchain@stable
       - name: Rust-таргет для Android
@@ -90,28 +91,30 @@ jobs:
       - name: Сгенерировать платформенную папку android/
         run: flutter create . --platforms=android --project-name digital_mechanic
 
-      # ИСПРАВЛЕНИЕ: Разрешаем использование Provider в SourceSet
       - name: Allow Provider in SourceSet
         run: echo "android.sourceset.disallowProvider=false" >> android/gradle.properties
 
-      # ИСПРАВЛЕНИЕ: Принудительно меняем версии SDK на 36 с помощью Python
+      # ИСПРАВЛЕНИЕ: Принудительно меняем версии SDK на 36 с помощью Python и выводим результат
       - name: Настроить Android (compileSdk 36, minSdk 24, RECORD_AUDIO)
         run: |
+          echo "=== ДО ИЗМЕНЕНИЙ ==="
+          cat android/app/build.gradle.kts
+          
           python3 -c "
-          import re, os
-          for path in ['android/app/build.gradle.kts', 'android/app/build.gradle']:
-              if os.path.exists(path):
-                  with open(path, 'r') as f: content = f.read()
-                  content = re.sub(r'compileSdk\s*=\s*[^\n]+', 'compileSdk = 36', content)
-                  content = re.sub(r'compileSdkVersion\s+[^\n]+', 'compileSdkVersion 36', content)
-                  content = re.sub(r'targetSdk\s*=\s*[^\n]+', 'targetSdk = 36', content)
-                  content = re.sub(r'targetSdkVersion\s+[^\n]+', 'targetSdkVersion 36', content)
-                  content = re.sub(r'minSdk\s*=\s*[^\n]+', 'minSdk = 24', content)
-                  content = re.sub(r'minSdkVersion\s+[^\n]+', 'minSdkVersion 24', content)
-                  with open(path, 'w') as f: f.write(content)
-                  print(f'Fixed {path}')
+          import re
+          path = 'android/app/build.gradle.kts'
+          with open(path, 'r') as f: content = f.read()
+          content = re.sub(r'compileSdk\s*=\s*[^\n]+', 'compileSdk = 36', content)
+          content = re.sub(r'targetSdk\s*=\s*[^\n]+', 'targetSdk = 36', content)
+          content = re.sub(r'minSdk\s*=\s*[^\n]+', 'minSdk = 24', content)
+          with open(path, 'w') as f: f.write(content)
           "
-          sed -i 's/<application/<uses-permission android:name="android.permission.RECORD_AUDIO" \/>\n    <application/' android/app/src/main/AndroidManifest.xml || true
+          
+          echo "=== ПОСЛЕ ИЗМЕНЕНИЙ ==="
+          cat android/app/build.gradle.kts
+          
+          # Добавляем разрешение на микрофон
+          sed -i 's/<application/<uses-permission android:name="android.permission.RECORD_AUDIO" \/>\n    <application/' android/app/src/main/AndroidManifest.xml
 
       - run: flutter pub get
 
