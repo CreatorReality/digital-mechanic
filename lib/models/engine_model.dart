@@ -2,12 +2,8 @@
 /// Данные приходят из SQLite (см. services/database_service.dart).
 library;
 
-// ИСПРАВЛЕНИЕ: Объявляем константы категорий, которых не хватало
-const String kCatValve = 'Клапаны';
-const String kCatPlug = 'Свечи зажигания';
-const String kCatOil = 'Масло и жидкости';
-const String kCatTorque = 'Моменты затяжки';
-const String kCatMisc = 'Прочее';
+// ИСПРАВЛЕНИЕ: Импортируем константы из правильного файла
+import '../core/constants.dart';
 
 /// Двигатель (Honda GX200, Lifan 168F-1 и т.п.).
 class Engine {
