@@ -159,13 +159,19 @@ class _HomeScreenState extends State<HomeScreen> {
             subtitle: [
               voice.isSttReady
                   ? 'STT (whisper, офлайн): готов'
-                  : 'STT: недоступен',
+                  : voice.hasWhisperModel
+                      ? 'STT: загрузится при нажатии на микрофон'
+                      : 'STT: недоступен',
               voice.isTtsReady
                   ? 'TTS (синтез речи): готов'
                   : 'TTS: недоступен',
             ].join(' · '),
-            detail: voice.isSttReady ? null : voice.sttReason,
-            ready: voice.isSttReady || voice.isTtsReady,
+            detail: voice.isSttReady || voice.hasWhisperModel
+                ? null
+                : voice.sttReason,
+            ready: voice.isSttReady ||
+                voice.hasWhisperModel ||
+                voice.isTtsReady,
           ),
 
           // --- Как добавить модели ---

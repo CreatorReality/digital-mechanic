@@ -20,6 +20,7 @@ import 'package:record/record.dart';
 
 import '../core/app_env.dart';
 import '../core/constants.dart';
+import '../core/nobodywho_runtime.dart';
 
 /// Состояние голосовой сессии (для индикатора «Нажми и говори»).
 enum VoiceState { idle, listening, recognizing, speaking, error }
@@ -33,6 +34,7 @@ class VoiceService {
   bool _ttsReady = false;
   nobodywho.SpeechToText? _stt;
   String? _sttReason;
+  String? _whisperDir;
   AudioRecorder? _recorder;
 
   /// Текущее состояние.
@@ -44,11 +46,14 @@ class VoiceService {
   /// STT готов (модель загружена).
   bool get isSttReady => _stt != null;
 
+  /// Модель Whisper найдена и будет загружена при первом нажатии на микрофон.
+  bool get hasWhisperModel => _whisperDir != null || _stt != null;
+
   /// Почему STT недоступен (null — доступен).
   String? get sttReason => _sttReason;
 
-  /// Инициализация TTS и STT. Не валим приложение при ошибках —
-  /// интерфейс деградирует до ввода текстом.
+  /// Инициализация TTS и поиск Whisper-модели. Сам STT загружается при
+  /// первом нажатии на микрофон, чтобы нативная библиотека не мешала запуску.
   Future<void> init() async {
     // --- TTS: системный синтезатор, русский ---
     try {
@@ -69,15 +74,9 @@ class VoiceService {
             'Инструкция — в assets/models/README.md.';
         return;
       }
-      _stt = await nobodywho.SpeechToText.load(
-        source: whisperDir,
-        language: kVoiceLocaleRu,
-        quantization: kWhisperQuantization,
-      );
-      _sttReason = null;
+      _whisperDir = whisperDir;
     } catch (e) {
-      _stt = null;
-      _sttReason = 'Ошибка загрузки Whisper: $e';
+      _sttReason = 'Ошибка поиска модели Whisper: $e';
     }
   }
 
@@ -88,7 +87,25 @@ class VoiceService {
   /// Начать запись с микрофона (WAV 16 кГц, mono).
   Future<void> startListening() async {
     if (_stt == null) {
-      throw StateError(_sttReason ?? 'STT недоступен');
+      final whisperDir = _whisperDir;
+      if (whisperDir == null) {
+        throw StateError(_sttReason ?? 'Модель распознавания не найдена');
+      }
+      state = VoiceState.recognizing;
+      try {
+        await NobodyWhoRuntime.ensureInitialized();
+        _stt = await nobodywho.SpeechToText.load(
+          source: whisperDir,
+          language: kVoiceLocaleRu,
+          quantization: kWhisperQuantization,
+        );
+        _sttReason = null;
+      } catch (e) {
+        state = VoiceState.error;
+        _sttReason = 'Ошибка загрузки Whisper: $e';
+        rethrow;
+      }
+      state = VoiceState.idle;
     }
     final recorder = AudioRecorder();
     final ok = await recorder.hasPermission();

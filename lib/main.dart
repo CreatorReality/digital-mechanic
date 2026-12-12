@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:nobodywho/nobodywho.dart' as nobodywho;
 
 import 'core/app_env.dart';
 import 'core/theme.dart';
@@ -16,21 +15,12 @@ import 'ui/app.dart';
 ///
 /// Порядок инициализации важен:
 ///  1. binding + фабрика SQLite (Windows -> sqflite_common_ffi);
-///  2. NobodyWho.init() — ровно один раз за жизнь приложения (требование
-///     пакета). При недоступной нативной библиотеке приложение всё равно
-///     стартует: справочник/диагностика/заметки работают без LLM;
-///  3. настройки и база данных;
-///  4. голос (TTS/STT) и RAG инициализируются в фоне, не блокируя UI.
+///  2. настройки и база данных;
+///  3. TTS и RAG инициализируются в фоне, не блокируя UI;
+///  4. NobodyWho инициализируется только при явном использовании LLM или STT.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   AppEnv.initDatabaseFactory();
-
-  try {
-    await nobodywho.NobodyWho.init();
-  } catch (_) {
-    // LLM/STT будут недоступны — интерфейс деградирует до текстовых
-    // ответов из встроенной базы.
-  }
 
   await SettingsService.instance.init();
   try {

@@ -69,7 +69,7 @@ digital_mechanic/
 │   ├── db/engines_seed.json     # сид сервисных таблиц (зазоры, моменты, чек-листы)
 │   └── mobile_rag/              # model-pack эмбеддера (ставится через CLI)
 ├── lib/
-│   ├── main.dart                # init: SQLite-фабрика, NobodyWho.init(), сервисы
+│   ├── main.dart                # init: SQLite-фабрика, настройки, сервисы
 │   ├── core/
 │   │   ├── constants.dart       # имена моделей, пути, категории, промпт
 │   │   ├── app_env.dart         # платформенные каталоги, поиск моделей
@@ -143,8 +143,9 @@ Android: minSdk 24 (реальные устройства arm64 работают
 1. ✅ Каркас, pubspec, структура.
 2. ✅ SQLite (4 таблицы) + парсер сида + 10 двигателей с проверенными цифрами
    и деревом диагностики из 22 узлов.
-3. ✅ LLM-сервис на NobodyWho (верифицированный API: `NobodyWho.init()`,
-   `Chat.fromPath(modelPath:, systemPrompt:)`, `ask()` → поток токенов).
+3. ✅ LLM-сервис на NobodyWho (верифицированный API: ленивая
+   `NobodyWho.init()`, `Chat.fromPath(modelPath:, systemPrompt:)`,
+   `ask()` → поток токенов).
 4. ✅ RAG-сервис на mobile_rag_engine (верифицированный API: `initialize`,
    `addDocumentFromFile`, `searchHybridWithContext`) + встроенный справочник.
 5. ✅ UI: выбор двигателя (10 моделей из БД), таблицы характеристик

@@ -113,13 +113,6 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
 
   Future<void> _onMic() async {
     final voice = VoiceService.instance;
-    if (!voice.isSttReady) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(voice.sttReason ?? 'Распознавание речи недоступно — '
-            'введите вопрос текстом.'),
-      ));
-      return;
-    }
     if (voice.state == VoiceState.listening) {
       // Стоп: распознаём и отправляем.
       setState(() {});

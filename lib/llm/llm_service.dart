@@ -7,7 +7,7 @@
 /// (подробная инструкция — assets/models/README.md).
 ///
 /// API NobodyWho (официальная документация):
-///   NobodyWho.init() — один раз в main();
+///   NobodyWho.init() — один раз перед первым использованием native API;
 ///   Chat.fromPath(modelPath:, systemPrompt:) — загрузка модели;
 ///   chat.ask(text) — поток токенов (await for) с .completed() для полного
 ///   ответа. GPU (Vulkan) включён по умолчанию.
@@ -17,6 +17,7 @@ import 'package:nobodywho/nobodywho.dart' as nobodywho;
 
 import '../core/app_env.dart';
 import '../core/constants.dart';
+import '../core/nobodywho_runtime.dart';
 
 /// Состояние загрузки модели.
 enum LlmStatus { notLoaded, loading, ready, modelMissing, error }
@@ -49,6 +50,7 @@ class LlmService {
     }
     status = LlmStatus.loading;
     try {
+      await NobodyWhoRuntime.ensureInitialized();
       _chat = await nobodywho.Chat.fromPath(
         modelPath: modelPath,
         systemPrompt: kSystemPrompt,
