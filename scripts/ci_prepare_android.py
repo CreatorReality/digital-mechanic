@@ -109,6 +109,50 @@ def patch_pub_cache(target: int = TARGET_COMPILE_SDK) -> None:
         print('Все пакеты pub-кэша уже с compileSdk >= %d' % target)
 
 
+def patch_cargokit_text(text: str) -> tuple[str, bool]:
+    """Переводит CargoKit-плагин с удалённого Project.exec на ExecOperations."""
+    if 'project.exec {' not in text:
+        return text, False
+    if 'org.gradle.process.ExecOperations' not in text:
+        text = text.replace(
+            'import org.apache.tools.ant.taskdefs.condition.Os',
+            'import org.apache.tools.ant.taskdefs.condition.Os\n'
+            'import org.gradle.process.ExecOperations\n'
+            'import javax.inject.Inject',
+        )
+    text = text.replace(
+        'abstract class CargoKitBuildTask extends DefaultTask {',
+        'abstract class CargoKitBuildTask extends DefaultTask {\n'
+        '    @Inject abstract ExecOperations getExecOperations()\n',
+    )
+    text = text.replace('project.exec {', 'execOperations.exec {')
+    return text, True
+
+
+def patch_cargokit_gradle() -> None:
+    """Обновляет устаревшие вызовы Project.exec в CargoKit-плагине."""
+    root = os.environ.get('PUB_CACHE')
+    cache = (pathlib.Path(root).expanduser() if root
+             else pathlib.Path.home() / '.pub-cache')
+    patched = []
+    for package_root in (cache / 'hosted', cache / 'git'):
+        if not package_root.is_dir():
+            continue
+        for path in package_root.rglob('cargokit/gradle/plugin.gradle'):
+            try:
+                text = path.read_text(encoding='utf-8')
+            except Exception:
+                continue
+            new_text, changed = patch_cargokit_text(text)
+            if changed:
+                path.write_text(new_text, encoding='utf-8')
+                patched.append(str(path))
+    if patched:
+        print('OK: CargoKit Gradle совместим с актуальным Gradle API')
+    else:
+        print('CargoKit-плагин уже использует совместимый Gradle API')
+
+
 def patch_gradle(app_dir: pathlib.Path) -> None:
     """minSdk = 24 и compileSdk >= 36 в android/app/build.gradle(.kts)."""
     gradle = None
@@ -198,6 +242,7 @@ def main() -> int:
         return 1
     run_pub_get(project_dir)
     patch_pub_cache()
+    patch_cargokit_gradle()
     patch_gradle(app_dir)
     patch_manifest(app_dir)
     print('Android-подготовка завершена')

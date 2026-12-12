@@ -2,7 +2,12 @@ import pathlib
 import tempfile
 import unittest
 
-from ci_prepare_android import bump_compile_sdk, patch_gradle, patch_manifest
+from ci_prepare_android import (
+    bump_compile_sdk,
+    patch_cargokit_text,
+    patch_gradle,
+    patch_manifest,
+)
 
 
 class AndroidPreparationTests(unittest.TestCase):
@@ -48,6 +53,22 @@ class AndroidPreparationTests(unittest.TestCase):
             self.assertIn("targetSdk = 36", gradle_text)
             self.assertIn("minSdk = 24", gradle_text)
             self.assertIn("RECORD_AUDIO", manifest_text)
+
+    def test_patches_cargokit_project_exec(self):
+        text = (
+            "import org.apache.tools.ant.taskdefs.condition.Os\n"
+            "abstract class CargoKitBuildTask extends DefaultTask {\n"
+            "    @TaskAction\n"
+            "    def build() {\n"
+            "        project.exec { commandLine 'chmod', '+x', path }\n"
+            "    }\n"
+            "}\n"
+        )
+        changed, was_changed = patch_cargokit_text(text)
+        self.assertTrue(was_changed)
+        self.assertIn("org.gradle.process.ExecOperations", changed)
+        self.assertIn("abstract ExecOperations getExecOperations()", changed)
+        self.assertIn("execOperations.exec {", changed)
 
 
 if __name__ == "__main__":
