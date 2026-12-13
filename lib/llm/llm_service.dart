@@ -1,22 +1,11 @@
 /// Сервис локальной LLM на базе NobodyWho.
-///
-/// Модель: Qwen2.5-1.5B-Instruct Q4_K_M (резерв — TinyLlama), файл .gguf
-/// кладёт пользователь:
-///   * Windows:  <папка_с_exe>\models\
-///   * Android:  <внешний каталог приложения>/files/models/
-/// (подробная инструкция — assets/models/README.md).
-///
-/// API NobodyWho (официальная документация):
-///   NobodyWho.init() — один раз в main();
-///   Chat.fromPath(modelPath:, systemPrompt:) — загрузка модели;
-///   chat.ask(text) — поток токенов (await for) с .completed() для полного
-///   ответа. GPU (Vulkan) включён по умолчанию.
 library;
 
 import 'package:nobodywho/nobodywho.dart' as nobodywho;
 
 import '../core/app_env.dart';
 import '../core/constants.dart';
+import '../core/nobodywho_runtime.dart';
 
 /// Состояние загрузки модели.
 enum LlmStatus { notLoaded, loading, ready, modelMissing, error }
@@ -36,8 +25,7 @@ class LlmService {
   /// Путь каталога моделей (подсказка в UI, если модель не найдена).
   static Future<String> modelsDirHint() => AppEnv.modelsDir();
 
-  /// Загрузить GGUF-модель с диска. Тяжёлая операция (~1 ГБ в ОЗУ) —
-  /// вызывается по кнопке «Загрузить модель» на экране ассистента.
+  /// Загрузить GGUF-модель с диска.
   Future<void> load() async {
     if (_chat != null) {
       return;
@@ -49,10 +37,17 @@ class LlmService {
     }
     status = LlmStatus.loading;
     try {
+      await NobodyWhoRuntime.ensureInitialized();
+      
+      // ИСПРАВЛЕНИЕ: Ограничиваем потоки (4), контекст (2048) и отключаем GPU
       _chat = await nobodywho.Chat.fromPath(
         modelPath: modelPath,
         systemPrompt: kSystemPrompt,
+        nThreads: 4,        // Не даем съесть все ядра
+        contextSize: 2048,  // Ограничиваем память под контекст
+        useGpu: false,      // Отключаем Vulkan, который вешает Android
       );
+      
       status = LlmStatus.ready;
       errorDetail = null;
     } catch (e) {
@@ -62,7 +57,7 @@ class LlmService {
     }
   }
 
-  /// Задать вопрос: полный ответ (внутри ждём завершения генерации).
+  /// Задать вопрос: полный ответ.
   Future<String> askCompleted(String question, {String context = ''}) async {
     final chat = _chat;
     if (chat == null) {
@@ -72,7 +67,7 @@ class LlmService {
     return response.completed();
   }
 
-  /// Задать вопрос: поток токенов (для живой печати в чате).
+  /// Задать вопрос: поток токенов.
   Stream<String> ask(String question, {String context = ''}) async* {
     final chat = _chat;
     if (chat == null) {
@@ -83,8 +78,7 @@ class LlmService {
     }
   }
 
-  /// Сборка промпта: контекст документации + вопрос.
-  /// (Историю диалога Chat хранит сам; системный промпт задан при загрузке.)
+  /// Сборка промпта.
   String _buildPrompt(String question, String context) {
     final buf = StringBuffer();
     final ctx = context.trim();
